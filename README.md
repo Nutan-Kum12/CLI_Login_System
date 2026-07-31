@@ -59,8 +59,11 @@ SESSION_TIMEOUT_MINUTES=30
 LOCKOUT_THRESHOLD=5
 LOCKOUT_DURATION_MINUTES=15
 TOTP_ISSUER=CLI Login System
+```
 
-# 4. Build and run
+#### 4. Build and run
+
+```bash
 # Run directly
 go run ./cmd/cli-login-system
 
@@ -72,6 +75,7 @@ go build -o bin/cli-login-system ./cmd/cli-login-system
 
 # Windows
 .\bin\cli-login-system.exe
+```
 
 > **Note:** Database tables (`users`, `sessions`) are created automatically on first start — no manual migration step is needed.
 
@@ -81,29 +85,28 @@ go build -o bin/cli-login-system ./cmd/cli-login-system
 
 This spins up both MySQL 8.4 and the app container:
 
+```bash
 # Build and start (foreground)
 docker-compose up --build
-
 
 # — or — start in the background, then attach interactively
 docker-compose up -d --build
 docker attach cli-login-app
 
-
 # To get a shell inside the running container instead:
 docker exec -it cli-login-app sh
 ./cli-login-system
 
-
 # To run a single interactive session without detaching:
-
 docker-compose run --rm app
-
+```
 
 To stop everything:
 
+```bash
 docker-compose down            # stop containers
 docker-compose down -v         # stop containers AND delete the MySQL data volume
+```
 
 
 ---
@@ -167,7 +170,7 @@ Logged out successfully.
 
 > exit
 
-````
+```
 
 ---
 
@@ -177,11 +180,16 @@ All configuration is loaded from a `.env` file (or real environment variables). 
 
 | Variable | Default | Description |
 |---|---|---|
-| `DATABASE_URL` | `cli_user:cli_password@tcp(127.0.0.1:3306)/cli_login_system?parseTime=true` | MySQL DSN (Data Source Name) |
+| `DATABASE_URL` | *(see below)* | MySQL DSN (Data Source Name) |
 | `SESSION_TIMEOUT_MINUTES` | `30` | Minutes before a login session expires |
-| `LOCKOUT_THRESHOLD` | `5` | Failed login attempts before the account is locked |
-| `LOCKOUT_DURATION_MINUTES` | `15` | Minutes the account stays locked after exceeding the threshold |
+| `LOCKOUT_THRESHOLD` | `5` | Failed login attempts before account lockout |
+| `LOCKOUT_DURATION_MINUTES` | `15` | Minutes the account stays locked |
 | `TOTP_ISSUER` | `CLI Login System` | Issuer name shown in authenticator apps |
+
+> **`DATABASE_URL` default:**
+> ```
+> cli_user:cli_password@tcp(127.0.0.1:3306)/cli_login_system?parseTime=true
+> ```
 
 For Docker Compose, the `.env.docker` file adds MySQL container variables:
 
@@ -252,7 +260,7 @@ go test -v ./...
 # Run a specific package
 go test ./internal/security/...
 go test ./internal/config/...
-````
+```
 
 Current test coverage includes:
 
