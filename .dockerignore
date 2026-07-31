@@ -1,0 +1,4 @@
+bin/
+dist/
+.git/
+.cli_login_history
